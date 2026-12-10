@@ -55,6 +55,7 @@ A policy "matches" when its agent and tool match the call and its constraints ar
 8. **Every call audited.** Every authorize call, whatever the decision, writes exactly one audit event, and the response includes its id.
 9. **No raw arguments stored.** The audit event holds a SHA 256 hash of the arguments, not the arguments themselves. The same arguments in a different key order give the same hash.
 10. **Fails closed.** If the decision or the audit write fails, the caller gets an error and never an allow.
+11. **Fast enough to sit in the call path.** With the demo seed data on a laptop, p95 latency for `/authorize` is under 50 ms over 1,000 calls. The measured number goes in the README.
 
 ## Out of scope
 
