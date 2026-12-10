@@ -15,6 +15,24 @@
 | status | `active` or `disabled`. New tools start `active` |
 | createdAt, updatedAt | Set by the service |
 
+**Example:** sending email reaches people outside the system, so it is high risk. Searching the benefits FAQ only reads public content, so it is low risk.
+
+```json
+{
+  "name": "send_email",
+  "description": "Sends an email on behalf of the agent",
+  "riskLevel": "high"
+}
+```
+
+```json
+{
+  "name": "search_faq",
+  "description": "Searches the public benefits FAQ",
+  "riskLevel": "low"
+}
+```
+
 ## Acceptance criteria
 
 1. **Create.** Given a valid tool, when I `POST /tools`, then I get `201 Created` with the new tool.
