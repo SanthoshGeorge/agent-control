@@ -11,7 +11,7 @@ erDiagram
         varchar name UK
         varchar owner
         varchar purpose
-        text risk_tier
+        text risk_level
         text status
         timestamptz created_at
         timestamptz updated_at
@@ -58,7 +58,7 @@ erDiagram
 | name | varchar(100) | Not null, unique, 3 to 100 characters |
 | owner | varchar(200) | Not null |
 | purpose | varchar(500) | Not null |
-| risk_tier | text | Not null, check: `low`, `medium`, `high` |
+| risk_level | text | Not null, check: `low`, `medium`, `high` |
 | status | text | Not null, check: `active`, `disabled`. Default `active` |
 | created_at, updated_at | timestamptz | Not null, UTC, set by the service |
 
