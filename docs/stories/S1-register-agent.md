@@ -1,7 +1,7 @@
 # S1: Register an agent
 
 **As a** platform owner
-**I want** to register every AI agent with its owner, purpose and risk tier
+**I want** to register every AI agent with its owner, purpose and risk level
 **So that** we can always answer "which agents exist, who owns them, and are they active?"
 
 ## Data
@@ -12,17 +12,17 @@
 | name | Required, unique, 3 to 100 characters |
 | owner | Required. The person or team accountable for the agent |
 | purpose | Required, up to 500 characters |
-| riskTier | Required: `low`, `medium` or `high` |
+| riskLevel | Required: `low`, `medium` or `high` |
 | status | `active` or `disabled`. New agents start `active` |
 | createdAt, updatedAt | Set by the service |
 
 ## Acceptance criteria
 
 1. **Create.** Given a valid agent, when I `POST /agents`, then I get `201 Created` with the new agent, including its id and status `active`.
-2. **Validation.** Given a missing name, owner or purpose, or a risk tier that is not low, medium or high, when I `POST /agents`, then I get `400 Bad Request` with a message that names the bad field.
+2. **Validation.** Given a missing name, owner or purpose, or a risk level that is not low, medium or high, when I `POST /agents`, then I get `400 Bad Request` with a message that names the bad field.
 3. **Unique name.** Given an agent named "claims-summarizer" exists, when I create another with the same name, then I get `409 Conflict`.
 4. **Read.** `GET /agents` lists all agents. `GET /agents/{id}` returns one agent, or `404 Not Found` if it does not exist.
-5. **Update.** `PUT /agents/{id}` changes owner, purpose, risk tier or status. The id and createdAt never change.
+5. **Update.** `PUT /agents/{id}` changes owner, purpose, risk level or status. The id and createdAt never change.
 6. **Disable instead of delete.** `DELETE /agents/{id}` sets the status to `disabled` and returns `204 No Content`. The agent still appears in `GET /agents`.
 7. **Disabled means denied.** Once an agent is disabled, every authorize call for it is denied (tested in S4).
 
